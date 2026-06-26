@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   Studio — neutral graphite cinematic system
+   Brand: decisive, cinematic, grounded. A color-grading bay (DaVinci/Premiere),
+   not a SaaS dashboard. All OKLCH. Neutrals are TRUE neutral (chroma 0) — no
+   temperature, never the cobalt-blue this brief bans. One committed teal/cyan
+   accent carries actions, the current step, and key numbers; rest is restrained.
+   ========================================================================== */
+
+:root {
+  /* Neutral graphite surfaces — depth via lightness steps, zero chroma */
+  --bg:             oklch(0.155 0 0);        /* canvas, neutral near-black */
+  --surface:        oklch(0.200 0 0);        /* floating panel / sidebar */
+  --raised:         oklch(0.250 0 0);        /* hover / raised chip */
+  --sunken:         oklch(0.178 0 0);        /* inset well, input field */
+  --outline-subtle: oklch(0.295 0 0);        /* hairline dividers */
+  --outline:        oklch(0.385 0 0);        /* visible borders */
+
+  /* Ink ramp — neutral whites, all AA+ on bg/surface */
+  --ink:    oklch(0.965 0 0);                /* primary text */
+  --ink-2:  oklch(0.778 0 0);                /* secondary text — 4.5:1+ on surface */
+  --ink-3:  oklch(0.620 0 0);                /* meta / tertiary — large text only */
+
+  /* Accent — committed teal/cyan (CTAs, active nav, key numbers) */
+  --accent:       oklch(0.790 0.128 197);
+  --accent-hover: oklch(0.850 0.115 197);
+  --accent-bg:    oklch(0.300 0.050 200);    /* soft teal wash for chips / active */
+  --accent-ink:   oklch(0.165 0.020 200);    /* dark text on accent fills */
+
+  /* Semantic states — each a distinct hue from the teal accent */
+  --success:    oklch(0.760 0.135 152);      /* green */
+  --success-bg: oklch(0.300 0.045 152);
+  --danger:     oklch(0.700 0.165 28);       /* red */
+  --danger-bg:  oklch(0.300 0.070 28);
+  --info:       oklch(0.740 0.110 275);      /* periwinkle — in-progress only */
+  --info-bg:    oklch(0.300 0.055 275);
+
+  /* Radii */
+  --radius-sm: 7px;
+  --radius:    10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  /* Cinematic depth — warm-black shadows */
+  --shadow-1: 0 1px 2px oklch(0 0 0 / 0.30), 0 1px 1px oklch(0 0 0 / 0.20);
+  --shadow-2: 0 8px 24px oklch(0 0 0 / 0.40), 0 2px 6px oklch(0 0 0 / 0.30);
+  --shadow-3: 0 24px 60px oklch(0 0 0 / 0.55), 0 6px 16px oklch(0 0 0 / 0.35);
+
+  /* Semantic z-index scale */
+  --z-sticky: 100;
+  --z-dropdown: 200;
+  --z-backdrop: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);          /* ease-out-quint */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-1: 130ms;
+  --dur-2: 190ms;
+  --dur-3: 260ms;
+}
+
+html { color-scheme: dark; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-inter), "Noto Sans Thai", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--outline); border-radius: 5px; border: 2px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-3); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+::selection { background: color-mix(in oklch, var(--accent) 28%, transparent); color: var(--ink); }
+
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* ============================================================================
+   Component primitives — one consistent vocabulary across every route.
+   Pages use these classes instead of duplicating inline styles, so a button
+   looks identical everywhere (a product-UI requirement).
+   ========================================================================== */
+
+@layer components {
+  /* ---- Buttons ---- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    font-size: 0.875rem; font-weight: 500; line-height: 1;
+    padding: 0.625rem 1rem; min-height: 38px;
+    border-radius: var(--radius); border: 1px solid transparent;
+    cursor: pointer; white-space: nowrap; user-select: none;
+    transition: background var(--dur-1) var(--ease-out),
+                border-color var(--dur-1) var(--ease-out),
+                color var(--dur-1) var(--ease-out),
+                opacity var(--dur-1) var(--ease-out),
+                transform var(--dur-1) var(--ease-out);
+  }
+  .btn:active { transform: translateY(0.5px) scale(0.992); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
+
+  .btn-primary { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  .btn-primary:hover { background: var(--accent-hover); }
+
+  .btn-secondary { background: var(--raised); color: var(--ink); border-color: var(--outline); }
+  .btn-secondary:hover { border-color: var(--ink-3); background: color-mix(in oklch, var(--raised) 80%, var(--ink) 4%); }
+
+  .btn-ghost { background: transparent; color: var(--ink-2); }
+  .btn-ghost:hover { background: var(--raised); color: var(--ink); }
+
+  .btn-success { background: var(--success-bg); color: var(--success); border-color: color-mix(in oklch, var(--success) 35%, transparent); font-weight: 600; }
+  .btn-success:hover { background: color-mix(in oklch, var(--success-bg) 70%, var(--success) 14%); }
+
+  .btn-danger-ghost { background: transparent; color: var(--danger); border-color: color-mix(in oklch, var(--danger) 32%, transparent); }
+  .btn-danger-ghost:hover { background: var(--danger-bg); }
+
+  .btn-sm { padding: 0.375rem 0.75rem; min-height: 30px; font-size: 0.8125rem; }
+  .btn-lg { padding: 0.8125rem 1.25rem; min-height: 46px; font-size: 0.9375rem; }
+
+  /* ---- Form fields ---- */
+  .field {
+    width: 100%; font-size: 0.875rem; color: var(--ink);
+    background: var(--sunken); border: 1px solid var(--outline-subtle);
+    border-radius: var(--radius); padding: 0.625rem 0.875rem;
+    transition: border-color var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out);
+  }
+  .field::placeholder { color: var(--ink-3); }
+  .field:hover { border-color: var(--outline); }
+  .field:focus {
+    outline: none; border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--accent) 18%, transparent);
+  }
+  textarea.field { resize: vertical; min-height: 88px; line-height: 1.55; }
+  select.field { cursor: pointer; appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--ink-3) 50%), linear-gradient(135deg, var(--ink-3) 50%, transparent 50%);
+    background-position: calc(100% - 18px) center, calc(100% - 13px) center;
+    background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 2rem;
+  }
+  .field-label { display: block; font-size: 0.75rem; font-weight: 500; color: var(--ink-2); margin-bottom: 0.4rem; }
+
+  /* ---- Surfaces ---- */
+  .panel { background: var(--surface); border: 1px solid var(--outline-subtle); border-radius: var(--radius-lg); }
+  .well { background: var(--sunken); border-radius: var(--radius); }
+
+  /* ---- Badges ---- */
+  .badge {
+    display: inline-flex; align-items: center; gap: 0.375rem;
+    font-size: 0.75rem; font-weight: 500; line-height: 1;
+    padding: 0.25rem 0.5rem; border-radius: 999px;
+  }
+  .badge-dot { width: 6px; height: 6px; border-radius: 999px; flex: none; }
+  .badge-accent  { background: var(--accent-bg);  color: var(--accent); }
+  .badge-success { background: var(--success-bg); color: var(--success); }
+  .badge-danger  { background: var(--danger-bg);  color: var(--danger); }
+  .badge-info    { background: var(--info-bg);    color: var(--info); }
+  .badge-neutral { background: var(--raised);     color: var(--ink-2); }
+
+  .tnum { font-variant-numeric: tabular-nums; }
+}
+
+/* ============================================================================
+   Motion
+   ========================================================================== */
+
+@keyframes pulse-soft { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+@keyframes fade-rise  { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes spin       { to { transform: rotate(360deg); } }
+
+.is-processing { animation: pulse-soft 1.6s var(--ease-out) infinite; }
+.fade-rise { animation: fade-rise var(--dur-3) var(--ease-out) both; }
+
+.spinner {
+  width: 14px; height: 14px; border-radius: 999px;
+  border: 2px solid color-mix(in oklch, currentColor 28%, transparent);
+  border-top-color: currentColor; animation: spin 0.7s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  .is-processing { animation: none; opacity: 0.7; }
+}
